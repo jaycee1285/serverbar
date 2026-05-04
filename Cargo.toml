@@ -1,0 +1,29 @@
+[package]
+name = "serverbar"
+version = "0.1.0"
+edition = "2021"
+description = "GTK4 system-tray daemon/process monitor"
+
+[dependencies]
+gtk = { package = "gtk4", version = "0.10", features = ["v4_12"] }
+glib = "0.21"
+gio = "0.21"
+
+ksni = "0.2"
+
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "time", "sync"] }
+async-channel = "2"
+
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+dirs = "5"
+
+libc = "0.2"
+
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true

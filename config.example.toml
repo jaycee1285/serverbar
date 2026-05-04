@@ -1,0 +1,9 @@
+# ~/.config/serverbar/config.toml
+# Auto-generated/maintained by the tray "Add Process" dialog.
+# This file is just here for reference.
+
+# [[processes]]
+# nickname = "openswarm"
+# launch_command = "openswarm --supervisor"
+# status_command = "openswarm status"
+# poll_minutes = 5
