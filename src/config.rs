@@ -5,6 +5,8 @@ use tracing::{info, warn};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProcessConfig {
     pub nickname: String,
+    #[serde(default)]
+    pub unit_name: Option<String>,
     pub launch_command: String,
     #[serde(default)]
     pub status_command: String,

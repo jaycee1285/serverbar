@@ -4,3 +4,4 @@
 .direnv/
 *.log
 /.claude
+*.gz

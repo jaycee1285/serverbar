@@ -834,7 +834,6 @@ dependencies = [
  "glib",
  "gtk4",
  "ksni",
- "libc",
  "serde",
  "tokio",
  "toml 0.8.23",

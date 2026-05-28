@@ -4,6 +4,9 @@
 
 # [[processes]]
 # nickname = "openswarm"
+# Optional. Defaults to serverbar-openswarm.service.
+# unit_name = "serverbar-openswarm.service"
 # launch_command = "openswarm --supervisor"
+# Optional compatibility fallback if systemctl --user cannot be queried.
 # status_command = "openswarm status"
 # poll_minutes = 5

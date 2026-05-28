@@ -1,8 +1,6 @@
 use crate::config::ProcessConfig;
 use gtk::prelude::*;
-use gtk::{
-    Align, ApplicationWindow, Box as GtkBox, Button, Entry, Label, Orientation, SpinButton,
-};
+use gtk::{Align, ApplicationWindow, Box as GtkBox, Button, Entry, Label, Orientation, SpinButton};
 
 /// Open the "Add Process" form. `on_save` is invoked with a validated
 /// `ProcessConfig` when the user clicks Save; the window closes either way.
@@ -28,7 +26,9 @@ where
     let launch_entry = Entry::builder()
         .placeholder_text("openswarm --supervisor")
         .build();
-    let status_entry = Entry::builder().placeholder_text("openswarm status").build();
+    let status_entry = Entry::builder()
+        .placeholder_text("openswarm status")
+        .build();
     let interval_spin = SpinButton::with_range(1.0, 1440.0, 1.0);
     interval_spin.set_value(5.0);
 
@@ -80,6 +80,7 @@ where
         }
         let cfg = ProcessConfig {
             nickname,
+            unit_name: None,
             launch_command,
             status_command: status_e.text().trim().to_string(),
             poll_minutes: int_s.value() as u32,
@@ -93,10 +94,7 @@ where
 
 fn form_row(label: &str, child: &impl IsA<gtk::Widget>) -> GtkBox {
     let row = GtkBox::new(Orientation::Vertical, 4);
-    let lbl = Label::builder()
-        .label(label)
-        .halign(Align::Start)
-        .build();
+    let lbl = Label::builder().label(label).halign(Align::Start).build();
     row.append(&lbl);
     row.append(child);
     row
